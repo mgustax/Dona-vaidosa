@@ -109,9 +109,9 @@ h1 em,h2 em{font-weight:800}
 .promo-offer,.free-shipping{font-family:var(--display)}
 .old-price{font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
 .price-prefix{font-weight:800;letter-spacing:.01em}
-.promo-offer strong{font-weight:900;font-style:italic}
+.promo-offer strong{font-weight:900;font-style:italic;letter-spacing:-.02em}
 .free-shipping{font-weight:900;font-style:italic;letter-spacing:-.025em}
-.promo-button{font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
+.promo-button{margin-top:28px;font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
 .hero-slide-editorial h1{letter-spacing:.005em}
 .button-primary{background:#75436f;box-shadow:0 12px 34px rgba(76,38,72,.28)}
 .button-primary:hover{background:#86517f}
