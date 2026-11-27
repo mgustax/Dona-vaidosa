@@ -1,9 +1,26 @@
-const PRODUCTS={
-  'scarpin-glow':{name:'Scarpin Glow',badge:'Lançamento',category:'Calçado',price:229.90,description:'Scarpin de bico fino com acabamento acetinado e salto alto. Um modelo marcante para produções especiais.',image:'./assets/editorial-dona-vaidosa.png',position:'25% 95%',size:'auto 115%',colors:[['Pink','#d40b87'],['Preto','#171217'],['Nude','#c99b86']],sizes:[34,35,36,37,38,39]},
-  'sandalia-essenza':{name:'Sandália Essenza',badge:'Favorito',category:'Calçado',price:219.90,description:'Sandália preta de salto alto com tiras elegantes e fechamento no tornozelo. Sofisticação para acompanhar a noite inteira.',image:'./assets/editorial-dona-vaidosa.png',position:'61% 23%',size:'auto 118%',colors:[['Preto','#171217'],['Vinho','#64223f'],['Caramelo','#a9683d']],sizes:[34,35,36,37,38,39]},
-  'sandalia-lumiere':{name:'Sandália Lumière',badge:'Festa',category:'Calçado',price:199.90,description:'Sandália de tiras metalizadas e salto bloco, criada para iluminar looks de festa sem abrir mão do conforto.',image:'./assets/editorial-dona-vaidosa.png',position:'92% 84%',size:'auto 122%',colors:[['Prata','#bbbcc2'],['Dourado','#c7a14b'],['Champagne','#d6bfa2']],sizes:[34,35,36,37,38,39]},
-  'bolsa-icone':{name:'Bolsa Ícone',badge:'Versátil',category:'Bolsa',price:189.90,description:'Bolsa estruturada com alça de mão, ferragens metalizadas e espaço ideal para os itens essenciais do dia.',image:'./assets/editorial-dona-vaidosa.png',position:'91% 16%',size:'auto 126%',colors:[['Preto','#171217'],['Roxo','#713477'],['Laranja','#d95c21']],sizes:[]}
-};
+const CATEGORY_DEFS=[
+  {id:'festas',label:'Festas',prefix:'Sandália',base:219.90,names:['Gala','Cristal','Celebra','Aurora','Jóia','Belle','Pérola','Estrela','Lumi','Majestic'],colors:[['Champagne','#d9bea0'],['Prata','#bfc0c5'],['Vinho','#6d243f']]},
+  {id:'rasteiras',label:'Rasteiras',prefix:'Rasteira',base:99.90,names:['Solar','Brisa','Maré','Nativa','Serena','Duna','Leve','Jardim','Cora','Essencial'],colors:[['Preto','#171217'],['Natural','#c5a47e'],['Caramelo','#9c5d35']]},
+  {id:'sandalias',label:'Sandálias',prefix:'Sandália',base:169.90,names:['Essenza','Lumière','Bella','Íris','Nobre','Amora','Vitta','Elegance','Chérie','Sublime'],colors:[['Preto','#171217'],['Nude','#c99b86'],['Roxo','#713477']]},
+  {id:'tamancos',label:'Tamancos',prefix:'Tamanco',base:149.90,names:['Urban','Moca','Siena','Café','Lótus','Confort','Mila','Terra','Vintage','Leve'],colors:[['Caramelo','#9c5d35'],['Preto','#171217'],['Areia','#c9b59d']]},
+  {id:'papetes',label:'Papetes',prefix:'Papete',base:129.90,names:['Move','Street','Cloud','Flex','Up','Wave','Joy','Active','City','Glow'],colors:[['Preto','#171217'],['Off White','#e8e0d5'],['Rosa','#c97d91']]},
+  {id:'tenis',label:'Tênis',prefix:'Tênis',base:179.90,names:['Pulse','Urban','Cloud','Move','Street','Fresh','Light','Daily','Energy','Glow'],colors:[['Branco','#eeeae4'],['Preto','#171217'],['Rosa','#c97d91']]},
+  {id:'sapatilhas',label:'Sapatilhas',prefix:'Sapatilha',base:119.90,names:['Laço','Bella','Clássica','Paris','Doce','Nobre','Soft','Chérie','Vitta','Delicata'],colors:[['Nude','#c99b86'],['Preto','#171217'],['Vinho','#6d243f']]},
+  {id:'scarpins',label:'Scarpins',prefix:'Scarpin',base:199.90,names:['Glow','Power','Classic','Ícone','Elegance','Verniz','Noir','Glam','Sublime','Majestic'],colors:[['Preto','#171217'],['Vinho','#6d243f'],['Nude','#c99b86']]},
+  {id:'bolsas',label:'Bolsas',prefix:'Bolsa',base:189.90,names:['Ícone','Aura','City','Belle','Amora','Essencial','Nobre','Vitta','Clássica','Chérie'],colors:[['Preto','#171217'],['Roxo','#713477'],['Caramelo','#9c5d35']],bag:true},
+  {id:'couro',label:'Couro',prefix:'Mocassim',base:209.90,names:['Nobre','Classic','Terra','Urban','Siena','Prime','Essenza','Confort','Vitta','Heritage'],colors:[['Café','#54372e'],['Preto','#171217'],['Caramelo','#9c5d35']]}
+];
+const BADGES=['Novidade','Favorito','Exclusivo','Essencial'];
+const PRODUCTS={};
+CATEGORY_DEFS.forEach(category=>category.names.forEach((model,index)=>{
+  const id=`${category.id}-${index+1}`;
+  PRODUCTS[id]={
+    name:`${category.prefix} ${model}`,badge:BADGES[index%BADGES.length],category:category.label,categoryId:category.id,
+    price:category.base+(index%4)*10,description:`Modelo ${model} da coleção ${category.label}, com acabamento fashionista e conforto pensado para acompanhar diferentes momentos.`,
+    image:`./assets/catalogo-${category.id}.webp`,position:`${(index%5)*25}% ${index<5?'0%':'100%'}`,size:'500% 200%',
+    colors:category.colors,sizes:category.bag?[]:[34,35,36,37,38,39]
+  };
+}));
 
 const currency=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const readStorage=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
@@ -15,13 +32,38 @@ const nav=document.querySelector('.nav');
 menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
 
-const filters=document.querySelectorAll('.filter');
-const cards=[...document.querySelectorAll('.product-card')];
-filters.forEach(button=>button.addEventListener('click',()=>{
-  filters.forEach(item=>item.classList.remove('active'));
-  button.classList.add('active');
-  cards.forEach(card=>card.classList.toggle('hidden',button.dataset.filter!=='todos'&&card.dataset.category!==button.dataset.filter));
-}));
+const categoryRail=document.querySelector('#category-rail');
+const productGrid=document.querySelector('#novidades');
+const catalogCategory=document.querySelector('#catalog-category');
+const catalogCount=document.querySelector('#catalog-count');
+let cards=[];
+
+const renderCategories=()=>{
+  categoryRail.innerHTML=CATEGORY_DEFS.map((category,index)=>{
+    const product=PRODUCTS[`${category.id}-1`];
+    return `<button class="category-tab${index===0?' is-active':''}" type="button" role="tab" aria-selected="${index===0}" data-category="${category.id}"><span class="category-thumb" style="${itemImageStyle(product)}"></span><span>${category.label}</span></button>`;
+  }).join('');
+  categoryRail.querySelectorAll('.category-tab').forEach(button=>button.addEventListener('click',()=>renderCatalog(button.dataset.category)));
+};
+
+const renderCatalog=categoryId=>{
+  const category=CATEGORY_DEFS.find(item=>item.id===categoryId);
+  const products=Object.entries(PRODUCTS).filter(([,product])=>product.categoryId===categoryId);
+  categoryRail.querySelectorAll('.category-tab').forEach(button=>{
+    const active=button.dataset.category===categoryId;
+    button.classList.toggle('is-active',active);
+    button.setAttribute('aria-selected',String(active));
+  });
+  catalogCategory.textContent=category.label;
+  catalogCount.textContent=`${products.length} peças`;
+  productGrid.innerHTML=products.map(([id,product],index)=>`<article class="product-card" data-category="${product.categoryId}" data-product-id="${id}" style="animation-delay:${index*35}ms"><button class="favorite" type="button" aria-label="Favoritar ${product.name}" aria-pressed="false">&#9825;</button><button class="product-image" type="button" aria-label="Ver detalhes de ${product.name}" style="${itemImageStyle(product)}"></button><div class="product-info"><div><span>${product.badge}</span><h3>${product.name}</h3><p>${currency(product.price)}</p></div><button class="add" type="button" aria-label="Ver opções de ${product.name}">+</button></div></article>`).join('');
+  cards=[...productGrid.querySelectorAll('.product-card')];
+  bindProductCards();
+  updateFavoriteButtons();
+};
+
+document.querySelector('.category-prev').addEventListener('click',()=>categoryRail.scrollBy({left:-420,behavior:'smooth'}));
+document.querySelector('.category-next').addEventListener('click',()=>categoryRail.scrollBy({left:420,behavior:'smooth'}));
 
 const favoritesDrawer=document.querySelector('#favorites-drawer');
 const cartDrawer=document.querySelector('#cart-drawer');
@@ -31,7 +73,6 @@ const cartList=document.querySelector('#cart-list');
 const favoritesCount=document.querySelector('#favorites-count');
 const cartCount=document.querySelector('#cart-count');
 const cartTotal=document.querySelector('#cart-total');
-const checkoutButton=document.querySelector('#cart-checkout');
 
 const closeDrawers=()=>{
   document.querySelectorAll('.shop-drawer').forEach(drawer=>{drawer.classList.remove('is-open');drawer.setAttribute('aria-hidden','true');});
@@ -58,7 +99,7 @@ const renderFavorites=()=>{
 const renderCart=()=>{
   const quantity=cart.reduce((total,item)=>total+item.quantity,0);
   const total=cart.reduce((sum,item)=>sum+PRODUCTS[item.id].price*item.quantity,0);
-  cartCount.textContent=String(quantity);cartTotal.textContent=currency(total);checkoutButton.disabled=!cart.length;
+  cartCount.textContent=String(quantity);cartTotal.textContent=currency(total);
   if(!cart.length){cartList.innerHTML='<div class="drawer-empty"><div><span>◇</span><strong>Seu carrinho está vazio</strong><p>Escolha um produto e adicione sua combinação favorita.</p></div></div>';return;}
   cartList.innerHTML=cart.map(item=>{const product=PRODUCTS[item.id];const choices=[item.color,item.size?`Tam. ${item.size}`:''].filter(Boolean).join(' · ');return `<article class="drawer-item"><div class="drawer-item-image" style="${itemImageStyle(product)}" role="img" aria-label="${product.name}"></div><div class="drawer-item-info"><small>${product.category}</small><strong>${product.name}</strong><p>${choices}</p><b>${currency(product.price*item.quantity)}</b><div class="quantity-control"><button type="button" data-action="decrease" data-key="${item.key}" aria-label="Diminuir quantidade">−</button><span>${item.quantity}</span><button type="button" data-action="increase" data-key="${item.key}" aria-label="Aumentar quantidade">+</button></div></div><div class="drawer-item-actions"><button type="button" data-action="remove-cart" data-key="${item.key}" aria-label="Remover ${product.name} do carrinho">×</button></div></article>`;}).join('');
 };
@@ -86,14 +127,6 @@ cartList.addEventListener('click',event=>{
   if(button.dataset.action==='remove-cart'||item.quantity<=0)cart=cart.filter(entry=>entry.key!==item.key);
   saveShop();
 });
-checkoutButton.addEventListener('click',()=>{
-  if(!cart.length)return;
-  const items=cart.map(item=>{const product=PRODUCTS[item.id];const options=[item.color,item.size?`tamanho ${item.size}`:''].filter(Boolean).join(', ');return `${item.quantity}x ${product.name} (${options})`;}).join('\n');
-  const total=cart.reduce((sum,item)=>sum+PRODUCTS[item.id].price*item.quantity,0);
-  const message=encodeURIComponent(`Oi! Quero confirmar estes itens da minha sacola:\n${items}\nTotal demonstrativo: ${currency(total)}`);
-  window.open(`https://wa.me/55081984746977?text=${message}`,'_blank','noopener');
-});
-
 const productDialog=document.querySelector('#product-dialog');
 const modalImage=document.querySelector('#modal-product-image');
 const modalBadge=document.querySelector('#modal-product-badge');
@@ -129,13 +162,15 @@ modalAddCart.addEventListener('click',()=>{
 document.querySelector('.dialog-close').addEventListener('click',()=>productDialog.close());
 productDialog.addEventListener('click',event=>{if(event.target===productDialog)productDialog.close();});
 
-cards.forEach(card=>{
-  const id=card.dataset.productId;
-  card.addEventListener('click',event=>{if(!event.target.closest('button'))openProduct(id);});
-  card.querySelector('.product-image').addEventListener('click',event=>{event.stopPropagation();openProduct(id);});
-  card.querySelector('.favorite').addEventListener('click',event=>{event.stopPropagation();toggleFavorite(id);});
-  card.querySelector('.add').addEventListener('click',event=>{event.stopPropagation();openProduct(id);});
-});
+function bindProductCards(){
+  cards.forEach(card=>{
+    const id=card.dataset.productId;
+    card.addEventListener('click',event=>{if(!event.target.closest('button'))openProduct(id);});
+    card.querySelector('.product-image').addEventListener('click',event=>{event.stopPropagation();openProduct(id);});
+    card.querySelector('.favorite').addEventListener('click',event=>{event.stopPropagation();toggleFavorite(id);});
+    card.querySelector('.add').addEventListener('click',event=>{event.stopPropagation();openProduct(id);});
+  });
+}
 
 const toast=document.querySelector('.selection-toast');
 const toastText=toast.querySelector('span');
@@ -144,6 +179,8 @@ let toastAction=()=>openDrawer(cartDrawer);
 const showToast=(message,buttonText,action)=>{toastText.textContent=message;toastButton.textContent=buttonText;toastAction=action;toast.classList.add('visible');window.clearTimeout(window.toastTimer);window.toastTimer=window.setTimeout(()=>toast.classList.remove('visible'),5000);};
 toastButton.addEventListener('click',()=>{toast.classList.remove('visible');toastAction();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrawers();});
+renderCategories();
+renderCatalog(CATEGORY_DEFS[0].id);
 saveShop();
 
 const carousel=document.querySelector('.hero-carousel');
