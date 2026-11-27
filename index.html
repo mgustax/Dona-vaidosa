@@ -27,7 +27,17 @@
       <a href="#colecao">Coleção</a>
       <a href="#lojas">Nossas lojas</a>
     </nav>
-    <a class="header-cta" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20da%20Dona%20Vaidosa%20e%20quero%20conhecer%20as%20novidades." target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
+    <div class="header-actions">
+      <button class="header-shop-button" id="open-favorites" type="button" aria-label="Abrir favoritos" aria-controls="favorites-drawer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <span class="shop-count" id="favorites-count">0</span>
+      </button>
+      <button class="header-shop-button" id="open-cart" type="button" aria-label="Abrir carrinho" aria-controls="cart-drawer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h2l2.4 10.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <span class="shop-count" id="cart-count">0</span>
+      </button>
+      <a class="header-cta" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20da%20Dona%20Vaidosa%20e%20quero%20conhecer%20as%20novidades." target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
+    </div>
   </header>
 
   <main>
@@ -110,25 +120,25 @@
         <button class="filter" type="button" data-filter="bolsas">Bolsas</button>
       </div>
       <div class="product-grid" id="novidades">
-        <article class="product-card" data-category="saltos">
-          <button class="favorite" type="button" aria-label="Favoritar Scarpin Glow">♡</button>
-          <div class="product-image crop-pink" role="img" aria-label="Scarpin magenta"></div>
-          <div class="product-info"><div><span>Lançamento</span><h3>Scarpin Glow</h3><p>R$ 229,90</p></div><button class="add" type="button" data-product="Scarpin Glow" aria-label="Adicionar Scarpin Glow à seleção">+</button></div>
+        <article class="product-card" data-category="saltos" data-product-id="scarpin-glow">
+          <button class="favorite" type="button" aria-label="Favoritar Scarpin Glow" aria-pressed="false">&#9825;</button>
+          <button class="product-image crop-pink" type="button" aria-label="Ver detalhes do Scarpin Glow"></button>
+          <div class="product-info"><div><span>Lançamento</span><h3>Scarpin Glow</h3><p>R$ 229,90</p></div><button class="add" type="button" aria-label="Ver opções do Scarpin Glow">+</button></div>
         </article>
-        <article class="product-card" data-category="sandalias">
-          <button class="favorite" type="button" aria-label="Favoritar Sandália Essenza">♡</button>
-          <div class="product-image crop-black" role="img" aria-label="Sandália preta de salto alto"></div>
-          <div class="product-info"><div><span>Favorito</span><h3>Sandália Essenza</h3><p>R$ 219,90</p></div><button class="add" type="button" data-product="Sandália Essenza" aria-label="Adicionar Sandália Essenza à seleção">+</button></div>
+        <article class="product-card" data-category="sandalias" data-product-id="sandalia-essenza">
+          <button class="favorite" type="button" aria-label="Favoritar Sandália Essenza" aria-pressed="false">&#9825;</button>
+          <button class="product-image crop-black" type="button" aria-label="Ver detalhes da Sandália Essenza"></button>
+          <div class="product-info"><div><span>Favorito</span><h3>Sandália Essenza</h3><p>R$ 219,90</p></div><button class="add" type="button" aria-label="Ver opções da Sandália Essenza">+</button></div>
         </article>
-        <article class="product-card" data-category="sandalias">
-          <button class="favorite" type="button" aria-label="Favoritar Sandália Lumière">♡</button>
-          <div class="product-image crop-silver" role="img" aria-label="Sandália prateada de tiras"></div>
-          <div class="product-info"><div><span>Festa</span><h3>Sandália Lumière</h3><p>R$ 199,90</p></div><button class="add" type="button" data-product="Sandália Lumière" aria-label="Adicionar Sandália Lumière à seleção">+</button></div>
+        <article class="product-card" data-category="sandalias" data-product-id="sandalia-lumiere">
+          <button class="favorite" type="button" aria-label="Favoritar Sandália Lumière" aria-pressed="false">&#9825;</button>
+          <button class="product-image crop-silver" type="button" aria-label="Ver detalhes da Sandália Lumière"></button>
+          <div class="product-info"><div><span>Festa</span><h3>Sandália Lumière</h3><p>R$ 199,90</p></div><button class="add" type="button" aria-label="Ver opções da Sandália Lumière">+</button></div>
         </article>
-        <article class="product-card" data-category="bolsas">
-          <button class="favorite" type="button" aria-label="Favoritar Bolsa Ícone">♡</button>
-          <div class="product-image crop-bag" role="img" aria-label="Bolsa preta estruturada"></div>
-          <div class="product-info"><div><span>Versátil</span><h3>Bolsa Ícone</h3><p>R$ 189,90</p></div><button class="add" type="button" data-product="Bolsa Ícone" aria-label="Adicionar Bolsa Ícone à seleção">+</button></div>
+        <article class="product-card" data-category="bolsas" data-product-id="bolsa-icone">
+          <button class="favorite" type="button" aria-label="Favoritar Bolsa Ícone" aria-pressed="false">&#9825;</button>
+          <button class="product-image crop-bag" type="button" aria-label="Ver detalhes da Bolsa Ícone"></button>
+          <div class="product-info"><div><span>Versátil</span><h3>Bolsa Ícone</h3><p>R$ 189,90</p></div><button class="add" type="button" aria-label="Ver opções da Bolsa Ícone">+</button></div>
         </article>
       </div>
       <p class="disclaimer">Produtos, nomes e valores ilustrativos para apresentação do protótipo.</p>
@@ -164,6 +174,47 @@
     <p>Protótipo conceitual de vitrine digital.</p>
     <div><a href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Instagram</a><a href="#lojas">Lojas</a><a href="https://linktr.ee/donavaidosa.calcados" target="_blank" rel="noopener">Contato</a></div>
   </footer>
+
+  <div class="shop-overlay" id="shop-overlay" hidden></div>
+
+  <aside class="shop-drawer" id="favorites-drawer" aria-hidden="true" aria-labelledby="favorites-title">
+    <div class="drawer-header">
+      <div><span class="drawer-kicker">Sua seleção</span><h2 id="favorites-title">Favoritos</h2></div>
+      <button class="drawer-close" type="button" aria-label="Fechar favoritos">×</button>
+    </div>
+    <div class="drawer-list" id="favorites-list"></div>
+  </aside>
+
+  <aside class="shop-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="drawer-header">
+      <div><span class="drawer-kicker">Sua sacola</span><h2 id="cart-title">Carrinho</h2></div>
+      <button class="drawer-close" type="button" aria-label="Fechar carrinho">×</button>
+    </div>
+    <div class="drawer-list" id="cart-list"></div>
+    <div class="cart-summary">
+      <div><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+      <button class="button button-primary cart-checkout" id="cart-checkout" type="button">Finalizar pelo WhatsApp</button>
+      <small>Valores demonstrativos. A disponibilidade será confirmada pela consultora.</small>
+    </div>
+  </aside>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="modal-product-name">
+    <button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
+    <div class="product-detail">
+      <div class="modal-product-image" id="modal-product-image" role="img"></div>
+      <div class="modal-product-content">
+        <p class="eyebrow" id="modal-product-badge"></p>
+        <h2 id="modal-product-name"></h2>
+        <p class="modal-description" id="modal-product-description"></p>
+        <strong class="modal-price" id="modal-product-price"></strong>
+        <div class="product-options" id="product-options"></div>
+        <div class="modal-actions">
+          <button class="modal-favorite" id="modal-favorite" type="button" aria-pressed="false"><span aria-hidden="true">&#9825;</span> Favoritar</button>
+          <button class="button button-primary modal-add-cart" id="modal-add-cart" type="button">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <div class="selection-toast" role="status" aria-live="polite"><span></span><button type="button">Falar no WhatsApp</button></div>
   <a class="whatsapp-fab" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20da%20Dona%20Vaidosa." target="_blank" rel="noopener" aria-label="Falar com a Dona Vaidosa pelo WhatsApp">WA</a>
