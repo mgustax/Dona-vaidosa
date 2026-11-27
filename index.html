@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="announcement">
-    <p>Novidades toda semana</p><span aria-hidden="true">•</span><p>Envios para todo o Brasil</p>
+    <p><strong>Frete grátis</strong> nas compras a partir de <strong>R$ 179,99*</strong></p><span aria-hidden="true">•</span><p>Consulte condições</p>
   </div>
 
   <header class="site-header">
@@ -31,19 +31,68 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <img class="hero-image" src="./assets/editorial-dona-vaidosa.png" alt="Composição editorial com calçados e bolsa em tons de preto, magenta e prata">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="eyebrow">Para mulheres poderosas</p>
-        <h1>Seu look começa <em>pelos pés.</em></h1>
-        <p class="hero-copy">Calçados e bolsas fashionistas para acompanhar cada versão de você — do básico marcante ao brilho que rouba a cena.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#colecao">Ver coleção</a>
-          <a class="text-link" href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Acompanhar no Instagram</a>
-        </div>
+    <section class="hero hero-carousel" id="inicio" aria-roledescription="carrossel" aria-label="Destaques e promoções">
+      <div class="carousel-track">
+        <article class="hero-slide hero-slide-editorial is-active" data-slide="0" aria-hidden="false">
+          <img class="slide-background" src="./assets/editorial-dona-vaidosa.png" alt="Calçados e bolsa Dona Vaidosa em cenário rosa e preto">
+          <div class="slide-shade"></div>
+          <div class="hero-content">
+            <p class="eyebrow">Para mulheres poderosas</p>
+            <h1>Seu look começa <em>pelos pés.</em></h1>
+            <p class="hero-copy">Calçados e bolsas fashionistas para acompanhar cada versão de você — do básico marcante ao brilho que rouba a cena.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#colecao">Ver coleção</a>
+              <a class="text-link" href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Acompanhar no Instagram</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide promo-slide promo-orange" data-slide="1" aria-hidden="true">
+          <div class="promo-visual"><img src="./assets/bolsa-laranja-hd.webp" alt="Bolsa laranja estruturada Dona Vaidosa"></div>
+          <div class="promo-content">
+            <p class="eyebrow">Oferta da semana</p>
+            <h2>Bolsa que acende <em>qualquer look.</em></h2>
+            <div class="promo-offer"><span class="old-price">De R$ 229,90</span><span class="price-prefix">por</span><strong><small>R$</small> 179<sup>,90</sup></strong></div>
+            <p class="free-shipping">+ frete grátis</p>
+            <a class="button promo-button" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20aproveitar%20a%20oferta%20da%20bolsa%20laranja." target="_blank" rel="noopener">Conferir oferta</a>
+          </div>
+        </article>
+
+        <article class="hero-slide promo-slide promo-purple" data-slide="2" aria-hidden="true">
+          <div class="promo-content">
+            <p class="eyebrow">Achadinho Dona Vaidosa</p>
+            <h2>Elegância para levar <em>com você.</em></h2>
+            <div class="promo-offer"><span class="old-price">De R$ 199,90</span><span class="price-prefix">por</span><strong><small>R$</small> 149<sup>,90</sup></strong></div>
+            <p class="free-shipping">+ frete grátis</p>
+            <a class="button promo-button" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20aproveitar%20a%20oferta%20da%20bolsa%20roxa." target="_blank" rel="noopener">Eu quero</a>
+          </div>
+          <div class="promo-visual"><img src="./assets/bolsa-roxa-hd.webp" alt="Mulher usando bolsa roxa Dona Vaidosa"></div>
+        </article>
+
+        <article class="hero-slide promo-slide promo-sandals" data-slide="3" aria-hidden="true">
+          <div class="promo-visual promo-visual-pair">
+            <img src="./assets/rasteira1-hd.webp" alt="Rasteira preta e bege com detalhe dourado">
+            <img src="./assets/rasteira2-hd.webp" alt="Rasteiras preta e caramelo com detalhe dourado">
+          </div>
+          <div class="promo-content">
+            <p class="eyebrow">Conforto com atitude</p>
+            <h2>Rasteiras para brilhar <em>sem esforço.</em></h2>
+            <div class="promo-offer"><span class="old-price">De R$ 139,90</span><span class="price-prefix">por</span><strong><small>R$</small> 99<sup>,90</sup></strong></div>
+            <p class="free-shipping">+ frete grátis</p>
+            <a class="button promo-button" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20ver%20as%20rasteiras%20da%20promo%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver modelos</a>
+          </div>
+        </article>
       </div>
-      <div class="hero-note"><span>Recife</span><i></i><span>Paulista</span></div>
+
+      <button class="carousel-arrow carousel-prev" type="button" aria-label="Destaque anterior">‹</button>
+      <button class="carousel-arrow carousel-next" type="button" aria-label="Próximo destaque">›</button>
+      <div class="carousel-dots" role="tablist" aria-label="Escolher destaque">
+        <button class="carousel-dot is-active" type="button" role="tab" aria-label="Destaque 1" aria-selected="true"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-label="Destaque 2" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-label="Destaque 3" aria-selected="false"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-label="Destaque 4" aria-selected="false"></button>
+      </div>
+      <p class="promo-disclaimer">*Valores e promoções fictícios para apresentação do protótipo.</p>
     </section>
 
     <section class="quick-benefits" aria-label="Diferenciais">
