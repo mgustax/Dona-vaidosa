@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo de vitrine digital para Dona Vaidosa Calçados.">
+  <meta name="theme-color" content="#0c090d">
+  <title>Dona Vaidosa — Calçados & Bolsas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <p>Novidades toda semana</p><span aria-hidden="true">•</span><p>Envios para todo o Brasil</p>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Dona Vaidosa, início">
+      <span class="brand-mark" aria-hidden="true">DV</span>
+      <span>Dona Vaidosa<small>calçados & bolsas</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#novidades">Novidades</a>
+      <a href="#colecao">Coleção</a>
+      <a href="#lojas">Nossas lojas</a>
+    </nav>
+    <a class="header-cta" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20da%20Dona%20Vaidosa%20e%20quero%20conhecer%20as%20novidades." target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <img class="hero-image" src="./assets/editorial-dona-vaidosa.png" alt="Composição editorial com calçados e bolsa em tons de preto, magenta e prata">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Para mulheres poderosas</p>
+        <h1>Seu look começa <em>pelos pés.</em></h1>
+        <p class="hero-copy">Calçados e bolsas fashionistas para acompanhar cada versão de você — do básico marcante ao brilho que rouba a cena.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#colecao">Ver coleção</a>
+          <a class="text-link" href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Acompanhar no Instagram</a>
+        </div>
+      </div>
+      <div class="hero-note"><span>Recife</span><i></i><span>Paulista</span></div>
+    </section>
+
+    <section class="quick-benefits" aria-label="Diferenciais">
+      <article><span>01</span><div><strong>Atendimento próximo</strong><small>Escolha seu modelo com ajuda de uma consultora.</small></div></article>
+      <article><span>02</span><div><strong>Compra descomplicada</strong><small>Finalize seu pedido direto pelo WhatsApp.</small></div></article>
+      <article><span>03</span><div><strong>Do Recife ao Brasil</strong><small>Retire na loja ou consulte opções de envio.</small></div></article>
+    </section>
+
+    <section class="collection section" id="colecao">
+      <div class="section-heading">
+        <div><p class="eyebrow">Catálogo demonstrativo</p><h2>Escolha a sua próxima paixão</h2></div>
+        <p>Uma vitrine pensada para descobrir, desejar e falar com uma consultora em poucos cliques.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar produtos">
+        <button class="filter active" type="button" data-filter="todos">Todos</button>
+        <button class="filter" type="button" data-filter="saltos">Saltos</button>
+        <button class="filter" type="button" data-filter="sandalias">Sandálias</button>
+        <button class="filter" type="button" data-filter="bolsas">Bolsas</button>
+      </div>
+      <div class="product-grid" id="novidades">
+        <article class="product-card" data-category="saltos">
+          <button class="favorite" type="button" aria-label="Favoritar Scarpin Glow">♡</button>
+          <div class="product-image crop-pink" role="img" aria-label="Scarpin magenta"></div>
+          <div class="product-info"><div><span>Lançamento</span><h3>Scarpin Glow</h3><p>R$ 229,90</p></div><button class="add" type="button" data-product="Scarpin Glow" aria-label="Adicionar Scarpin Glow à seleção">+</button></div>
+        </article>
+        <article class="product-card" data-category="sandalias">
+          <button class="favorite" type="button" aria-label="Favoritar Sandália Essenza">♡</button>
+          <div class="product-image crop-black" role="img" aria-label="Sandália preta de salto alto"></div>
+          <div class="product-info"><div><span>Favorito</span><h3>Sandália Essenza</h3><p>R$ 219,90</p></div><button class="add" type="button" data-product="Sandália Essenza" aria-label="Adicionar Sandália Essenza à seleção">+</button></div>
+        </article>
+        <article class="product-card" data-category="sandalias">
+          <button class="favorite" type="button" aria-label="Favoritar Sandália Lumière">♡</button>
+          <div class="product-image crop-silver" role="img" aria-label="Sandália prateada de tiras"></div>
+          <div class="product-info"><div><span>Festa</span><h3>Sandália Lumière</h3><p>R$ 199,90</p></div><button class="add" type="button" data-product="Sandália Lumière" aria-label="Adicionar Sandália Lumière à seleção">+</button></div>
+        </article>
+        <article class="product-card" data-category="bolsas">
+          <button class="favorite" type="button" aria-label="Favoritar Bolsa Ícone">♡</button>
+          <div class="product-image crop-bag" role="img" aria-label="Bolsa preta estruturada"></div>
+          <div class="product-info"><div><span>Versátil</span><h3>Bolsa Ícone</h3><p>R$ 189,90</p></div><button class="add" type="button" data-product="Bolsa Ícone" aria-label="Adicionar Bolsa Ícone à seleção">+</button></div>
+        </article>
+      </div>
+      <p class="disclaimer">Produtos, nomes e valores ilustrativos para apresentação do protótipo.</p>
+    </section>
+
+    <section class="editorial section">
+      <div class="editorial-copy">
+        <p class="eyebrow">Da rotina ao extraordinário</p>
+        <h2>Moda que acompanha o seu ritmo.</h2>
+        <p>Uma curadoria com atitude, cor e personalidade — porque cada passo merece um detalhe especial.</p>
+        <a class="button button-outline" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20ajuda%20para%20escolher%20meu%20pr%C3%B3ximo%20Dona%20Vaidosa." target="_blank" rel="noopener">Pedir ajuda a uma consultora</a>
+      </div>
+      <div class="editorial-visual" aria-hidden="true"><span>DV</span><p>confiante<br>autêntica<br>vaidosa</p></div>
+    </section>
+
+    <section class="stores section" id="lojas">
+      <div class="section-heading"><div><p class="eyebrow">Venha experimentar</p><h2>Duas lojas, o mesmo brilho</h2></div></div>
+      <div class="store-grid">
+        <article class="store-card"><p>Recife</p><h3>Vasco da Gama</h3><address>Rua Senador Milton de Campos, 509<br>Loja 03 · Recife, PE</address><a href="https://maps.google.com/?q=Rua+Senador+Milton+de+Campos+509+Recife+PE" target="_blank" rel="noopener">Ver no mapa</a></article>
+        <article class="store-card featured"><p>Paulista</p><h3>Pátio Aurora Open Mall</h3><address>Loja Dona Vaidosa<br>Paulista, PE</address><a href="https://maps.google.com/?q=P%C3%A1tio+Aurora+Open+Mall+Paulista+PE" target="_blank" rel="noopener">Ver no mapa</a></article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <p class="eyebrow">Viu algo que é a sua cara?</p>
+      <h2>Chama a gente.<br><em>Seu próximo look espera por você.</em></h2>
+      <a class="button button-light" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20ver%20os%20modelos%20dispon%C3%ADveis." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">DV</span><span>Dona Vaidosa<small>calçados & bolsas</small></span></a>
+    <p>Protótipo conceitual de vitrine digital.</p>
+    <div><a href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Instagram</a><a href="#lojas">Lojas</a><a href="https://linktr.ee/donavaidosa.calcados" target="_blank" rel="noopener">Contato</a></div>
+  </footer>
+
+  <div class="selection-toast" role="status" aria-live="polite"><span></span><button type="button">Falar no WhatsApp</button></div>
+  <a class="whatsapp-fab" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20da%20Dona%20Vaidosa." target="_blank" rel="noopener" aria-label="Falar com a Dona Vaidosa pelo WhatsApp">WA</a>
+  <script src="./script.js"></script>
+</body>
+</html>
