@@ -2,189 +2,49 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Protótipo de vitrine digital para Dona Vaidosa Calçados.">
-  <meta name="theme-color" content="#b58ac4">
-  <title>Dona Vaidosa — Calçados & Bolsas</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dona Vaidosa Calçados — sandálias, tênis, bolsas e calçados femininos.">
+  <meta name="theme-color" content="#9b6ba9">
+  <title>Dona Vaidosa Calçados</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="announcement">
-    <p><strong>Frete grátis</strong> nas compras a partir de <strong>R$ 179,99*</strong></p><span aria-hidden="true">•</span><p>Consulte condições</p>
-  </div>
-
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Dona Vaidosa, início">
-      <span class="brand-mark" aria-hidden="true"><img src="./assets/logo-dona-vaidosa.jpg" alt=""></span>
-      <span>Dona Vaidosa<small>calçados & bolsas</small></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="#novidades">Novidades</a>
-      <a href="#colecao">Coleção</a>
-      <a href="#lojas">Nossas lojas</a>
-    </nav>
-    <div class="header-actions">
-      <div class="account-nav" data-account-nav></div>
-      <button class="header-shop-button" id="open-favorites" type="button" aria-label="Abrir favoritos" aria-controls="favorites-drawer">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-        <span class="shop-count" id="favorites-count">0</span>
-      </button>
-      <button class="header-shop-button" id="open-cart" type="button" aria-label="Abrir carrinho" aria-controls="cart-drawer">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h2l2.4 10.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
-        <span class="shop-count" id="cart-count">0</span>
-      </button>
-    </div>
-  </header>
-
+  <div data-site-header></div>
   <main>
-    <section class="hero hero-carousel" id="inicio" aria-roledescription="carrossel" aria-label="Destaques e promoções">
-      <div class="carousel-track">
-        <article class="hero-slide hero-slide-editorial is-active" data-slide="0" aria-hidden="false">
-          <img class="slide-background" src="./assets/editorial-dona-vaidosa.png" alt="Calçados e bolsa Dona Vaidosa em cenário rosa e preto">
-          <div class="slide-shade"></div>
-          <div class="hero-content">
-            <p class="eyebrow">Para mulheres poderosas</p>
-            <h1>Seu look começa <em>pelos pés.</em></h1>
-            <p class="hero-copy">Calçados e bolsas fashionistas para acompanhar cada versão de você — do básico marcante ao brilho que rouba a cena.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#colecao">Ver coleção</a>
-              <a class="text-link" href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Acompanhar no Instagram</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="hero-slide promo-slide promo-orange" data-slide="1" aria-hidden="true">
-          <div class="promo-visual"><img src="./assets/bolsa-laranja-hd.webp" alt="Bolsa laranja estruturada Dona Vaidosa"></div>
-          <div class="promo-content">
-            <p class="eyebrow">Oferta da semana</p>
-            <h2>Bolsa que acende <em>qualquer look.</em></h2>
-            <div class="promo-offer"><span class="old-price">De R$ 229,90</span><span class="price-prefix">por</span><strong><small>R$</small> 179<sup>,90</sup></strong></div>
-            <a class="button promo-button" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20aproveitar%20a%20oferta%20da%20bolsa%20laranja." target="_blank" rel="noopener">Conferir oferta</a>
-          </div>
-        </article>
-
-        <article class="hero-slide promo-slide promo-purple" data-slide="2" aria-hidden="true">
-          <div class="promo-content">
-            <p class="eyebrow">Achadinho Dona Vaidosa</p>
-            <h2>Elegância para levar <em>com você.</em></h2>
-            <div class="promo-offer"><span class="old-price">De R$ 199,90</span><span class="price-prefix">por</span><strong><small>R$</small> 149<sup>,90</sup></strong></div>
-            <a class="button promo-button" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20aproveitar%20a%20oferta%20da%20bolsa%20roxa." target="_blank" rel="noopener">Eu quero</a>
-          </div>
-          <div class="promo-visual"><img src="./assets/bolsa-roxa-hd.webp" alt="Mulher usando bolsa roxa Dona Vaidosa"></div>
-        </article>
-
-        <article class="hero-slide promo-slide promo-sandals" data-slide="3" aria-hidden="true">
-          <div class="promo-visual promo-visual-pair">
-            <img src="./assets/rasteira1-hd.webp" alt="Rasteira preta e bege com detalhe dourado">
-            <img src="./assets/rasteira2-hd.webp" alt="Rasteiras preta e caramelo com detalhe dourado">
-          </div>
-          <div class="promo-content">
-            <p class="eyebrow">Conforto com atitude</p>
-            <h2>Rasteiras para brilhar <em>sem esforço.</em></h2>
-            <div class="promo-offer"><span class="old-price">De R$ 139,90</span><span class="price-prefix">por</span><strong><small>R$</small> 99<sup>,90</sup></strong></div>
-            <a class="button promo-button" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20ver%20as%20rasteiras%20da%20promo%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver modelos</a>
-          </div>
-        </article>
-      </div>
-
-      <button class="carousel-arrow carousel-prev" type="button" aria-label="Destaque anterior">‹</button>
-      <button class="carousel-arrow carousel-next" type="button" aria-label="Próximo destaque">›</button>
-      <div class="carousel-dots" role="tablist" aria-label="Escolher destaque">
-        <button class="carousel-dot is-active" type="button" role="tab" aria-label="Destaque 1" aria-selected="true"></button>
-        <button class="carousel-dot" type="button" role="tab" aria-label="Destaque 2" aria-selected="false"></button>
-        <button class="carousel-dot" type="button" role="tab" aria-label="Destaque 3" aria-selected="false"></button>
-        <button class="carousel-dot" type="button" role="tab" aria-label="Destaque 4" aria-selected="false"></button>
-      </div>
-      <p class="promo-disclaimer">*Valores e promoções fictícios para apresentação do protótipo.</p>
-    </section>
-
-    <section class="quick-benefits" aria-label="Diferenciais">
-      <article><span>01</span><div><strong>Atendimento próximo</strong><small>Escolha seu modelo com ajuda de uma consultora.</small></div></article>
-      <article><span>02</span><div><strong>Compra descomplicada</strong><small>Finalize seu pedido direto pelo WhatsApp.</small></div></article>
-      <article><span>03</span><div><strong>Do Recife ao Brasil</strong><small>Retire na loja ou consulte opções de envio.</small></div></article>
-    </section>
-
-    <section class="collection section" id="colecao">
-      <div class="section-heading">
-        <div><p class="eyebrow">Catálogo demonstrativo</p><h2>Escolha a sua próxima paixão</h2></div>
-        <p>Uma vitrine pensada para descobrir, desejar e falar com uma consultora em poucos cliques.</p>
-      </div>
-      <div class="category-carousel" aria-label="Categorias de produtos">
-        <button class="category-arrow category-prev" type="button" aria-label="Categorias anteriores">‹</button>
-        <div class="category-rail" id="category-rail" role="tablist"></div>
-        <button class="category-arrow category-next" type="button" aria-label="Próximas categorias">›</button>
-      </div>
-      <div class="catalog-heading"><div><span id="catalog-category">Novidades</span><strong id="catalog-count">seleção da semana</strong></div><p>Selecione uma categoria para explorar os modelos.</p></div>
-      <div class="product-grid" id="novidades"></div>
-      <p class="disclaimer">Produtos, nomes e valores ilustrativos para apresentação do protótipo.</p>
-    </section>
-
-    <section class="editorial section">
-      <div class="editorial-copy">
+    <section class="store-hero">
+      <div class="store-hero-copy">
         <p class="eyebrow">Da rotina ao extraordinário</p>
-        <h2>Moda que acompanha o seu ritmo.</h2>
-        <p>Uma curadoria com atitude, cor e personalidade — porque cada passo merece um detalhe especial.</p>
-        <button class="button button-outline consultant-trigger" id="open-consultants" type="button" aria-haspopup="dialog" aria-controls="consultant-dialog">Pedir ajuda a uma consultora</button>
+        <h1>Moda que acompanha o seu ritmo.</h1>
+        <p>Calçados e bolsas para você se sentir confiante, autêntica e vaidosa em cada passo.</p>
+        <div class="hero-actions"><a class="button button-primary" href="./categoria.html?categoria=todos">Comprar agora</a><button class="text-button search-launch-secondary" type="button">Buscar um modelo</button></div>
+        <ul class="hero-trust"><li>Pagamento seguro</li><li>Pix e cartão</li><li>Troca facilitada</li></ul>
       </div>
-      <figure class="editorial-photo"><img src="./assets/modelo.jpeg" alt="Modelo Dona Vaidosa usando vestido preto e bolsa preta" decoding="async"></figure>
+      <figure class="store-hero-photo"><img src="./assets/modelo.jpeg" alt="Modelo Dona Vaidosa com vestido e bolsa preta"></figure>
     </section>
 
-    <section class="stores section" id="lojas">
-      <div class="section-heading"><div><p class="eyebrow">Venha experimentar</p><h2>Duas lojas, o mesmo brilho</h2></div></div>
-      <div class="store-grid">
-        <article class="store-card"><p>Recife</p><h3>Vasco da Gama</h3><address>Rua Senador Milton de Campos, 509<br>Loja 03 · Recife, PE</address><a href="https://maps.google.com/?q=Rua+Senador+Milton+de+Campos+509+Recife+PE" target="_blank" rel="noopener">Ver no mapa</a></article>
-        <article class="store-card featured"><p>Paulista</p><h3>Pátio Aurora Open Mall</h3><address>Loja Dona Vaidosa<br>Paulista, PE</address><a href="https://maps.google.com/?q=P%C3%A1tio+Aurora+Open+Mall+Paulista+PE" target="_blank" rel="noopener">Ver no mapa</a></article>
-      </div>
+    <section class="store-benefits" aria-label="Vantagens"><article><strong>Compra segura</strong><span>Pagamento processado pelo provedor.</span></article><article><strong>Frete calculado</strong><span>Confira o valor antes de pagar.</span></article><article><strong>Atendimento próximo</strong><span>Acompanhe seu pedido pela sua conta.</span></article></section>
+
+    <section class="home-section" aria-labelledby="categories-title">
+      <div class="section-heading"><div><p class="eyebrow">Encontre seu estilo</p><h2 id="categories-title">Compre por categoria</h2></div><a href="./categoria.html?categoria=todos">Ver tudo</a></div>
+      <div class="home-categories" id="home-categories"></div>
     </section>
 
+    <section class="home-section featured-section" aria-labelledby="featured-title">
+      <div class="section-heading"><div><p class="eyebrow">Curadoria Dona Vaidosa</p><h2 id="featured-title">Destaques da semana</h2></div><p>Modelos versáteis para atualizar seus looks com personalidade.</p></div>
+      <div class="store-product-grid" id="featured-products"></div>
+    </section>
+
+    <section class="campaign-block">
+      <div><p class="eyebrow">Seu número, seu estilo</p><h2>Encontre modelos na sua numeração</h2><p>Use a grade cadastrada como ponto de partida e confira a disponibilidade demonstrativa na página do produto.</p><div class="size-links" id="home-sizes"></div></div>
+      <img src="./assets/bolsa-roxa-hd.webp" alt="Bolsa roxa Dona Vaidosa" loading="lazy">
+    </section>
+
+    <section class="home-section stores" aria-labelledby="stores-title"><div class="section-heading"><div><p class="eyebrow">Dona Vaidosa perto de você</p><h2 id="stores-title">Duas lojas, o mesmo brilho</h2></div></div><div class="store-grid"><article><span>Recife</span><h3>Vasco da Gama</h3><p>Rua Senador Milton de Campos, 509<br>Loja 03 · Recife, PE</p></article><article><span>Paulista</span><h3>Pátio Aurora Open Mall</h3><p>Loja Dona Vaidosa<br>Paulista, PE</p></article></div></section>
   </main>
-
-  <footer>
-    <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><img src="./assets/logo-dona-vaidosa.jpg" alt=""></span><span>Dona Vaidosa<small>calçados & bolsas</small></span></a>
-    <p>Protótipo conceitual de vitrine digital.</p>
-    <div><a href="https://www.instagram.com/donavaidosa.calcados/" target="_blank" rel="noopener">Instagram</a><a href="#lojas">Lojas</a><a href="https://linktr.ee/donavaidosa.calcados" target="_blank" rel="noopener">Contato</a></div>
-  </footer>
-
-  <div class="shop-overlay" id="shop-overlay" hidden></div>
-
-  <aside class="shop-drawer" id="favorites-drawer" aria-hidden="true" aria-labelledby="favorites-title">
-    <div class="drawer-header">
-      <div><span class="drawer-kicker">Sua seleção</span><h2 id="favorites-title">Favoritos</h2></div>
-      <button class="drawer-close" type="button" aria-label="Fechar favoritos">×</button>
-    </div>
-    <div class="drawer-list" id="favorites-list"></div>
-  </aside>
-
-  <aside class="shop-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
-    <div class="drawer-header">
-      <div><span class="drawer-kicker">Sua sacola</span><h2 id="cart-title">Carrinho</h2></div>
-      <button class="drawer-close" type="button" aria-label="Fechar carrinho">×</button>
-    </div>
-    <div class="drawer-list" id="cart-list"></div>
-    <div class="cart-summary">
-      <div><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
-    </div>
-  </aside>
-
-  <div class="selection-toast" role="status" aria-live="polite"><span></span><button type="button">Falar no WhatsApp</button></div>
-  <dialog class="consultant-dialog" id="consultant-dialog" aria-labelledby="consultant-title" aria-describedby="consultant-description">
-    <div class="consultant-dialog-header">
-      <div><p class="eyebrow">Atendimento personalizado</p><h2 id="consultant-title">Escolha sua consultora</h2></div>
-      <button class="dialog-close" id="close-consultants" type="button" aria-label="Fechar janela">&times;</button>
-    </div>
-    <p id="consultant-description">Selecione a loja e fale diretamente com uma de nossas consultoras pelo WhatsApp.</p>
-    <div class="consultant-groups" id="consultant-groups"></div>
-  </dialog>
-  <script src="./env.js"></script>
-  <script src="./app-config.js"></script>
-  <script src="./catalog.js"></script>
-  <script src="./script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./auth-client.js"></script>
-  <script src="./account-menu.js"></script>
+  <div data-site-footer></div>
+  <script src="./catalog.js"></script><script src="./commerce.js"></script><script src="./shell.js"></script><script src="./home.js"></script>
 </body>
 </html>

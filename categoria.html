@@ -1,52 +1,6 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Modelos por categoria da Dona Vaidosa.">
-  <meta name="theme-color" content="#b58ac4">
-  <title>Categoria — Dona Vaidosa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./categoria.css">
-</head>
-<body class="category-page">
-  <div class="announcement"><p>Encontre o modelo perfeito para você</p></div>
-  <header class="site-header category-header">
-    <a class="brand" href="./index.html" aria-label="Dona Vaidosa, início"><span class="brand-mark"><img src="./assets/logo-dona-vaidosa.jpg" alt=""></span><span>Dona Vaidosa<small>calçados & bolsas</small></span></a>
-    <nav class="nav" aria-label="Navegação principal"><a href="./index.html#novidades">Novidades</a><a href="./index.html#colecao">Categorias</a><a href="./index.html#lojas">Nossas lojas</a></nav>
-    <div class="category-header-actions"><div class="account-nav" data-account-nav></div><a class="category-cart" href="./index.html#colecao" aria-label="Voltar ao carrinho"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h2l2.4 10.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg><span id="category-cart-count">0</span></a></div>
-  </header>
-
-  <main class="category-main">
-    <nav class="category-breadcrumb" aria-label="Navegação estrutural"><a href="./index.html">Início</a><span>›</span><a href="./index.html#colecao">Categorias</a><span>›</span><strong id="breadcrumb-category"></strong></nav>
-    <section class="category-intro"><div><p class="eyebrow">Coleção Dona Vaidosa</p><h1 id="category-title">Categoria</h1><p id="category-description"></p></div><span id="category-total"></span></section>
-    <nav class="category-switcher" id="category-switcher" aria-label="Trocar categoria"></nav>
-
-    <section class="catalog-layout">
-      <aside class="filter-panel" aria-label="Filtros dos produtos">
-        <div class="filter-heading"><strong>Filtrar por</strong><button id="clear-filters" type="button">Limpar</button></div>
-        <fieldset id="size-filter"><legend>Tamanho</legend><div class="filter-options" id="size-options"></div></fieldset>
-        <fieldset><legend>Cor</legend><div class="filter-options color-filters" id="color-options"></div></fieldset>
-        <fieldset><legend>Valor máximo</legend><div class="price-filter"><input id="price-range" type="range" min="0" step="10"><output id="price-output"></output></div></fieldset>
-      </aside>
-
-      <div class="category-results">
-        <div class="results-toolbar"><p id="results-count"></p><label>Ordenar por <select id="sort-products"><option value="featured">Destaques</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome</option></select></label></div>
-        <div class="category-product-grid" id="category-product-grid"></div>
-        <div class="no-results" id="no-results" hidden><strong>Nenhum modelo encontrado</strong><p>Tente remover algum filtro para ver mais opções.</p></div>
-      </div>
-    </section>
-  </main>
-  <a class="whatsapp-fab" href="https://wa.me/55081984746977" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><img src="./assets/whatsapp.png" alt=""></a>
-  <script src="./catalog.js"></script>
-  <script src="./categoria.js"></script>
-  <script src="./env.js"></script>
-  <script src="./app-config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./auth-client.js"></script>
-  <script src="./account-menu.js"></script>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#9b6ba9"><title>Catálogo — Dona Vaidosa</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css"></head>
+<body><div data-site-header></div><main class="catalog-page"><nav class="breadcrumb" aria-label="Navegação estrutural"><a href="./index.html">Início</a><span>/</span><strong id="breadcrumb-category">Catálogo</strong></nav><header class="catalog-intro"><div><p class="eyebrow">Coleção Dona Vaidosa</p><h1 id="category-title">Todos os modelos</h1><p id="category-description">Encontre o seu próximo favorito por tamanho, cor e preço.</p></div><span id="category-total"></span></header><nav class="catalog-categories" id="category-switcher" aria-label="Categorias"></nav>
+  <section class="catalog-layout">
+    <aside class="catalog-filters" id="filters-panel" aria-label="Filtros"><div class="filter-head"><h2>Filtrar</h2><div><button id="clear-filters" type="button">Limpar</button><button id="close-filters" class="panel-close" type="button" aria-label="Fechar filtros">×</button></div></div><fieldset id="size-filter"><legend>Tamanho</legend><div class="filter-options" id="size-options"></div></fieldset><fieldset><legend>Cor</legend><div class="filter-options color-options" id="color-options"></div></fieldset><fieldset><legend>Preço máximo</legend><input id="price-range" type="range" min="0" step="10"><output id="price-output"></output></fieldset></aside>
+    <div class="catalog-results"><div class="mobile-catalog-bar"><button id="open-filters" type="button">Filtrar <b id="filter-count" hidden>0</b></button><label>Ordenar<select id="sort-products-mobile"><option value="featured">Destaques</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome</option></select></label></div><div class="results-head"><p id="results-count"></p><label>Ordenar por<select id="sort-products"><option value="featured">Destaques</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome</option></select></label></div><div class="active-filters" id="active-filters"></div><div class="store-product-grid catalog-grid" id="category-product-grid"></div><div class="empty-state" id="no-results" hidden><strong>Nenhum modelo encontrado</strong><p>Remova um filtro ou tente outra busca.</p><button id="empty-clear" class="button button-primary" type="button">Limpar filtros</button></div></div>
+  </section></main><div class="panel-overlay" id="panel-overlay" hidden></div><div data-site-footer></div><script src="./catalog.js"></script><script src="./commerce.js"></script><script src="./shell.js"></script><script src="./categoria.js"></script></body></html>

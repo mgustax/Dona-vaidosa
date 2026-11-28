@@ -1,4 +1,4 @@
-(function(){
+(function(root){
   const categories=[
     {id:'festas',label:'Festas',prefix:'Sandália',base:219.90,names:['Gala','Cristal','Celebra','Aurora','Jóia','Belle','Pérola','Estrela','Lumi','Majestic'],colors:[['Champagne','#d9bea0'],['Prata','#bfc0c5'],['Vinho','#6d243f']]},
     {id:'rasteiras',label:'Rasteiras',prefix:'Rasteira',base:99.90,names:['Solar','Brisa','Maré','Nativa','Serena','Duna','Leve','Jardim','Cora','Essencial'],colors:[['Preto','#171217'],['Natural','#c5a47e'],['Caramelo','#9c5d35']]},
@@ -35,5 +35,11 @@
   featured.forEach(item=>{
     products[item.id]={...item,category:'Novidades',categoryId:'novidades',description:`${item.name} faz parte da curadoria de novidades Dona Vaidosa, com design versátil para elevar produções do dia a dia.`,position:'center',size:'cover',sizes:item.bag?[]:[34,35,36,37,38,39]};
   });
-  window.DV_CATALOG={categories,products,featuredIds:featured.map(item=>item.id)};
-})();
+  Object.values(products).forEach((product,index)=>{
+    product.code=`DV-${product.id.toUpperCase()}`;
+    product.stock=Object.fromEntries(product.sizes.map((size,sizeIndex)=>[size,(index+sizeIndex)%7===0?0:2+((index+sizeIndex)%5)]));
+  });
+  const catalog={categories,products,featuredIds:featured.map(item=>item.id)};
+  root.DV_CATALOG=catalog;
+  if(typeof module!=='undefined'&&module.exports)module.exports=catalog;
+})(typeof window!=='undefined'?window:globalThis);
