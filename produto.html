@@ -19,10 +19,10 @@
       <span>Dona Vaidosa<small>calçados & bolsas</small></span>
     </a>
     <a class="product-back" href="./index.html#colecao">← Voltar ao catálogo</a>
-    <a class="product-cart-link" href="./index.html#colecao" aria-label="Ver carrinho no catálogo">
+    <div class="product-header-actions"><div class="account-nav" data-account-nav></div><a class="product-cart-link" href="./index.html#colecao" aria-label="Ver carrinho no catálogo">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h2l2.4 10.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
       <span id="detail-cart-count">0</span>
-    </a>
+    </a></div>
   </header>
 
   <main class="product-page-main">
@@ -30,11 +30,9 @@
 
     <section class="product-view">
       <div class="product-gallery">
-        <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Visualizações do produto"></div>
         <div class="gallery-stage">
           <span class="gallery-badge" id="gallery-badge"></span>
           <img id="gallery-main-image" src="" alt="">
-          <small id="gallery-caption">Vista completa</small>
         </div>
       </div>
 
@@ -67,5 +65,10 @@
   <div class="detail-toast" id="detail-toast" role="status" aria-live="polite"></div>
   <script src="./catalog.js"></script>
   <script src="./produto.js"></script>
+  <script src="./env.js"></script>
+  <script src="./app-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./auth-client.js"></script>
+  <script src="./account-menu.js"></script>
 </body>
 </html>

@@ -10,18 +10,24 @@ let cart=readStorage('dona-vaidosa-cart',[]).filter(item=>PRODUCTS[item.id]);
 let selectedColor=product.colors[0][0];
 let selectedSize=product.sizes[0]||'';
 
-const views=[
-  {id:'full',label:'Vista completa'},
-  {id:'close',label:'Detalhe do modelo'},
-  {id:'detail',label:'Detalhe do acabamento'},
-  {id:'reverse',label:'Vista lateral'}
-];
 const mainImage=document.querySelector('#gallery-main-image');
-const galleryStage=document.querySelector('.gallery-stage');
-const galleryCaption=document.querySelector('#gallery-caption');
-const galleryThumbs=document.querySelector('#gallery-thumbs');
 const favoriteButton=document.querySelector('#detail-favorite');
 const toast=document.querySelector('#detail-toast');
+
+const imageSource=value=>typeof value==='string'?value:value?.src||value?.url||'';
+const primaryProductImage=(item,colorName)=>{
+  const mapped=imageSource(item.colorImages?.[colorName]);
+  if(mapped)return mapped;
+  const color=item.colors.find(([name])=>name===colorName);
+  const colorImage=imageSource(color?.[2]);
+  if(colorImage)return colorImage;
+  return imageSource(item.primaryImage)||imageSource(item.image)||imageSource(item.images?.[0]);
+};
+const updateMainImage=()=>{
+  const source=primaryProductImage(product,selectedColor);
+  mainImage.src=source;
+  mainImage.alt=`${product.name}, cor ${selectedColor}`;
+};
 
 document.title=`${product.name} — Dona Vaidosa`;
 document.querySelector('#breadcrumb-name').textContent=product.name;
@@ -33,17 +39,7 @@ document.querySelector('#detail-price').textContent=currency(product.price);
 document.querySelector('#detail-installments').textContent=`ou 6x de ${currency(product.price/6)} sem juros`;
 document.querySelector('#detail-description').textContent=product.description;
 document.querySelector('#gallery-badge').textContent=product.badge;
-mainImage.src=product.image;
-mainImage.alt=product.name;
-
-galleryThumbs.innerHTML=views.map((view,index)=>`<button class="gallery-thumb${index===0?' is-active':''}" type="button" data-view="${view.id}" aria-label="${view.label}"><img src="${product.image}" alt=""></button>`).join('');
-galleryThumbs.addEventListener('click',event=>{
-  const button=event.target.closest('.gallery-thumb');
-  if(!button)return;
-  galleryThumbs.querySelectorAll('.gallery-thumb').forEach(item=>item.classList.toggle('is-active',item===button));
-  galleryStage.className=`gallery-stage view-${button.dataset.view}`;
-  galleryCaption.textContent=views.find(view=>view.id===button.dataset.view).label;
-});
+updateMainImage();
 
 const renderColors=()=>{
   document.querySelector('#detail-color-name').textContent=selectedColor;
@@ -54,7 +50,7 @@ const renderSizes=()=>{
   group.hidden=!product.sizes.length;
   document.querySelector('#detail-sizes').innerHTML=product.sizes.map(size=>`<button class="detail-size${String(size)===String(selectedSize)?' is-selected':''}" type="button" data-size="${size}">${size}</button>`).join('');
 };
-document.querySelector('#detail-colors').addEventListener('click',event=>{const button=event.target.closest('[data-color]');if(!button)return;selectedColor=button.dataset.color;renderColors();});
+document.querySelector('#detail-colors').addEventListener('click',event=>{const button=event.target.closest('[data-color]');if(!button)return;selectedColor=button.dataset.color;renderColors();updateMainImage();});
 document.querySelector('#detail-sizes').addEventListener('click',event=>{const button=event.target.closest('[data-size]');if(!button)return;selectedSize=button.dataset.size;renderSizes();});
 
 const updateFavorite=()=>{

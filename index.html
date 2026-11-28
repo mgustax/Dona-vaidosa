@@ -28,6 +28,7 @@
       <a href="#lojas">Nossas lojas</a>
     </nav>
     <div class="header-actions">
+      <div class="account-nav" data-account-nav></div>
       <button class="header-shop-button" id="open-favorites" type="button" aria-label="Abrir favoritos" aria-controls="favorites-drawer">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
         <span class="shop-count" id="favorites-count">0</span>
@@ -127,9 +128,9 @@
         <p class="eyebrow">Da rotina ao extraordinário</p>
         <h2>Moda que acompanha o seu ritmo.</h2>
         <p>Uma curadoria com atitude, cor e personalidade — porque cada passo merece um detalhe especial.</p>
-        <a class="button button-outline" href="https://wa.me/55081984746977?text=Oi%21%20Quero%20ajuda%20para%20escolher%20meu%20pr%C3%B3ximo%20Dona%20Vaidosa." target="_blank" rel="noopener">Pedir ajuda a uma consultora</a>
+        <button class="button button-outline consultant-trigger" id="open-consultants" type="button" aria-haspopup="dialog" aria-controls="consultant-dialog">Pedir ajuda a uma consultora</button>
       </div>
-      <div class="editorial-visual" aria-hidden="true"><span>DV</span><p>confiante<br>autêntica<br>vaidosa</p></div>
+      <figure class="editorial-photo"><img src="./assets/modelo.jpeg" alt="Modelo Dona Vaidosa usando vestido preto e bolsa preta" decoding="async"></figure>
     </section>
 
     <section class="stores section" id="lojas">
@@ -140,11 +141,6 @@
       </div>
     </section>
 
-    <section class="final-cta">
-      <p class="eyebrow">Viu algo que é a sua cara?</p>
-      <h2>Chama a gente.<br><em>Seu próximo look espera por você.</em></h2>
-      <a class="button button-light" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20ver%20os%20modelos%20dispon%C3%ADveis." target="_blank" rel="noopener">Conversar no WhatsApp</a>
-    </section>
   </main>
 
   <footer>
@@ -175,8 +171,20 @@
   </aside>
 
   <div class="selection-toast" role="status" aria-live="polite"><span></span><button type="button">Falar no WhatsApp</button></div>
-  <a class="whatsapp-fab" href="https://wa.me/55081984746977?text=Oi%21%20Vim%20pelo%20site%20da%20Dona%20Vaidosa." target="_blank" rel="noopener" aria-label="Falar com a Dona Vaidosa pelo WhatsApp"><img src="./assets/whatsapp.png" alt=""></a>
+  <dialog class="consultant-dialog" id="consultant-dialog" aria-labelledby="consultant-title" aria-describedby="consultant-description">
+    <div class="consultant-dialog-header">
+      <div><p class="eyebrow">Atendimento personalizado</p><h2 id="consultant-title">Escolha sua consultora</h2></div>
+      <button class="dialog-close" id="close-consultants" type="button" aria-label="Fechar janela">&times;</button>
+    </div>
+    <p id="consultant-description">Selecione a loja e fale diretamente com uma de nossas consultoras pelo WhatsApp.</p>
+    <div class="consultant-groups" id="consultant-groups"></div>
+  </dialog>
+  <script src="./env.js"></script>
+  <script src="./app-config.js"></script>
   <script src="./catalog.js"></script>
   <script src="./script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./auth-client.js"></script>
+  <script src="./account-menu.js"></script>
 </body>
 </html>

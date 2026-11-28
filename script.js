@@ -157,3 +157,17 @@ if(carousel){
   const startAutoplay=()=>{stopAutoplay();if(!reduceMotion)autoplay=window.setInterval(()=>showSlide(current+1),5500);};
   previous.addEventListener('click',()=>{showSlide(current-1);startAutoplay();});next.addEventListener('click',()=>{showSlide(current+1);startAutoplay();});dots.forEach((dot,index)=>dot.addEventListener('click',()=>{showSlide(index);startAutoplay();}));carousel.addEventListener('mouseenter',stopAutoplay);carousel.addEventListener('mouseleave',startAutoplay);carousel.addEventListener('focusin',stopAutoplay);carousel.addEventListener('focusout',startAutoplay);carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft')showSlide(current-1);if(event.key==='ArrowRight')showSlide(current+1);});carousel.addEventListener('touchstart',event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});carousel.addEventListener('touchend',event=>{const distance=event.changedTouches[0].clientX-touchStart;if(Math.abs(distance)>50){showSlide(current+(distance<0?1:-1));startAutoplay();}},{passive:true});showSlide(0);startAutoplay();
 }
+
+const consultantDialog=document.querySelector('#consultant-dialog');
+const consultantTrigger=document.querySelector('#open-consultants');
+if(consultantDialog&&consultantTrigger){
+  const groups=document.querySelector('#consultant-groups');
+  const contacts=window.DV_CONFIG?.consultants||[];
+  const stores=[...new Set(contacts.map(contact=>contact.store))];
+  groups.innerHTML=stores.map(store=>`<section class="consultant-group" aria-labelledby="${store.replace(/\s+/g,'-').toLowerCase()}"><h3 id="${store.replace(/\s+/g,'-').toLowerCase()}">${store}</h3>${contacts.filter(contact=>contact.store===store).map(contact=>`<a href="${contact.whatsapp}" target="_blank" rel="noopener"><span>${contact.name}</span><small>Conversar no WhatsApp</small></a>`).join('')}</section>`).join('');
+  consultantTrigger.addEventListener('click',()=>consultantDialog.showModal());
+  document.querySelector('#close-consultants').addEventListener('click',()=>consultantDialog.close());
+  consultantDialog.addEventListener('click',event=>{if(event.target===consultantDialog)consultantDialog.close();});
+  consultantDialog.addEventListener('close',()=>consultantTrigger.focus());
+}
+
