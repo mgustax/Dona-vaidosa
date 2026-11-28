@@ -250,3 +250,30 @@ body.shop-locked{overflow:hidden}
   .catalog-heading span{font-size:2rem}
   .product-grid.is-featured{grid-template-columns:repeat(8,minmax(78vw,1fr));margin-right:-20px}
 }
+
+/* Tema claro Dona Vaidosa */
+:root{--bg:#eee5f1;--ink:#34243a;--paper:#fbf9fc;--muted:#786b7c;--pink:#8f639d;--violet:#a779b7;--line:rgba(76,48,84,.16)}
+body{background:#fbf9fc}
+.announcement{background:#b58ac4;color:#fff}
+.site-header{background:rgba(255,255,255,.96);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 5px 24px rgba(72,44,80,.06)}
+.brand small{color:#806f84}.brand-mark{background:#b58ac4;box-shadow:0 7px 18px rgba(93,60,103,.16)}
+.nav a:after{background:#9b6ba9}.header-shop-button{border-color:var(--line);color:var(--ink);background:#fff}.shop-count{background:#9b6ba9;box-shadow:0 0 0 2px #fff}
+.menu-toggle{color:var(--ink)}.menu-toggle span{background:var(--ink)}
+.nav.open{background:#fff;color:var(--ink);border-color:var(--line)}
+.hero.hero-carousel{background:#f3edf6;color:var(--ink)}
+.slide-shade,.hero-overlay{background:rgba(250,247,251,.72)}
+.hero-slide-editorial .hero-content{padding:38px;border-radius:24px;background:rgba(255,255,255,.82);box-shadow:0 18px 55px rgba(77,44,85,.12)}
+.hero-copy{color:#5f5263}.hero-content h1 em{color:#9864a2}.text-link{color:#49344f}
+.promo-slide,.promo-orange,.promo-purple,.promo-sandals{background:#eee5f1;color:var(--ink)}
+.promo-content{background:#f6f1f8}.promo-eyebrow,.promo-title span,.promo-price,.promo-installments,.promo-disclaimer{color:var(--ink)}
+.promo-button{background:#9b6ba9;color:#fff;box-shadow:0 10px 24px rgba(86,53,95,.18)}
+.promo-visual,.promo-sandals .promo-visual-pair{background:#eee7f0}.promo-visual:after{box-shadow:none}
+.promo-orange .promo-visual:before{background:#d9c2df;box-shadow:none}.promo-purple .promo-visual:after{background:rgba(181,138,196,.18)}
+.carousel-arrow{background:rgba(255,255,255,.9);border-color:rgba(75,50,82,.18);color:var(--ink)}.carousel-arrow:hover{background:#a779b7;color:#fff}.carousel-dot{background:#cbbad0}.carousel-dot.is-active{background:#8f639d}
+.old-price{background:#a779b7}.quick-benefits{background:#fff}
+.editorial{background:#eee5f1;color:var(--ink)}.editorial-copy>p:not(.eyebrow){color:#66576a}.editorial-visual{background:#b58ac4;color:#fff}.editorial-visual:before{border-color:rgba(255,255,255,.45)}
+.store-card{background:#fff}.store-card.featured{background:#e3d4e8;color:var(--ink)}.store-card.featured address{color:#6d5f71}
+.final-cta{background:#b58ac4;color:#fff}.final-cta h2 em{color:#49314f}
+footer{background:#eee5f1;color:var(--ink);border-top:1px solid var(--line)}footer>p{color:#776a7a}
+.selection-toast{background:#66506d;color:#fff}.product-image,.product-card .product-image,.drawer-item-image,.modal-product-image{background-color:#f0eaF2}
+@media(max-width:650px){.hero-slide-editorial .slide-shade{background:rgba(250,247,251,.68)}.promo-slide:after{background:rgba(246,241,248,.78)}}

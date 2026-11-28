@@ -23,7 +23,9 @@ const renderCategories=()=>{
     const product=PRODUCTS[`${category.id}-1`];
     return `<button class="category-tab" type="button" role="tab" aria-selected="false" data-category="${category.id}"><span class="category-thumb" style="${itemImageStyle(product)}"></span><span>${category.label}</span></button>`;
   }).join('');
-  categoryRail.querySelectorAll('.category-tab').forEach(button=>button.addEventListener('click',()=>renderCatalog(button.dataset.category)));
+  categoryRail.querySelectorAll('.category-tab').forEach(button=>button.addEventListener('click',()=>{
+    window.location.href=`./categoria.html?categoria=${encodeURIComponent(button.dataset.category)}`;
+  }));
 };
 
 const productCard=([id,product],index)=>`<article class="product-card" data-category="${product.categoryId}" data-product-id="${id}" style="animation-delay:${index*35}ms"><button class="favorite" type="button" aria-label="Favoritar ${product.name}" aria-pressed="false">&#9825;</button><button class="product-image" type="button" aria-label="Ver detalhes de ${product.name}"><img src="${product.image}" alt="${product.name}" loading="lazy"></button><div class="product-info"><div><span>${product.badge}</span><h3>${product.name}</h3><p>${currency(product.price)}</p></div><button class="add" type="button" aria-label="Ver opções de ${product.name}">+</button></div></article>`;
