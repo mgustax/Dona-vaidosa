@@ -13,14 +13,27 @@
   ];
   const badges=['Novidade','Favorito','Exclusivo','Essencial'];
   const products={};
-  categories.forEach(category=>category.names.forEach((model,index)=>{
+  categories.forEach(category=>category.names.slice(0,5).forEach((model,index)=>{
     const id=`${category.id}-${index+1}`;
     products[id]={
       id,name:`${category.prefix} ${model}`,badge:badges[index%badges.length],category:category.label,categoryId:category.id,
       price:category.base+(index%4)*10,oldPrice:category.base+70+(index%4)*10,
       description:`Modelo ${model} da coleção ${category.label}, com acabamento fashionista e conforto pensado para acompanhar diferentes momentos.`,
-      image:`./assets/products/${id}.webp`,position:'center',size:'contain',colors:category.colors,sizes:category.bag?[]:[34,35,36,37,38,39]
+      image:`./assets/products/${id}.webp`,position:'center',size:'cover',colors:category.colors,sizes:category.bag?[]:[34,35,36,37,38,39]
     };
   }));
-  window.DV_CATALOG={categories,products};
+  const featured=[
+    {id:'novidade-1',name:'Scarpin Flora',badge:'Novidade',price:189.90,oldPrice:249.90,image:'./assets/stock/shoes-mettri.jpg',colors:[['Azul floral','#225b7a'],['Rosa','#c97d91']]},
+    {id:'novidade-2',name:'Sandália Lumière',badge:'Lançamento',price:179.90,oldPrice:229.90,image:'./assets/stock/shoes-moy.jpg',colors:[['Nude','#c99b86'],['Off White','#e8e0d5']]},
+    {id:'novidade-3',name:'Scarpin Essenza',badge:'Mais desejado',price:199.90,oldPrice:259.90,image:'./assets/stock/shoes-pottiger.jpg',colors:[['Champagne','#d9bea0'],['Preto','#171217']]},
+    {id:'novidade-4',name:'Scarpin Noir',badge:'Novo',price:189.90,oldPrice:239.90,image:'./assets/stock/shoes-tanglao.jpg',colors:[['Preto','#171217'],['Nude','#c99b86']]},
+    {id:'novidade-5',name:'Tênis Light',badge:'Conforto',price:169.90,oldPrice:219.90,image:'./assets/stock/shoes-azouagh.jpg',colors:[['Branco','#eeeae4'],['Rosa','#c97d91']]},
+    {id:'novidade-6',name:'Oxford Nobre',badge:'Essencial',price:209.90,oldPrice:269.90,image:'./assets/stock/shoes-gorn.jpg',colors:[['Nude','#c99b86'],['Preto','#171217']]},
+    {id:'novidade-7',name:'Bolsa Trama',badge:'Novidade',price:219.90,oldPrice:289.90,image:'./assets/stock/bag-kredenets.jpg',colors:[['Caramelo','#9c5d35'],['Preto','#171217']],bag:true},
+    {id:'novidade-8',name:'Bolsa City',badge:'Favorito',price:199.90,oldPrice:259.90,image:'./assets/stock/bag-grootes.jpg',colors:[['Preto','#171217'],['Off White','#e8e0d5']],bag:true}
+  ];
+  featured.forEach(item=>{
+    products[item.id]={...item,category:'Novidades',categoryId:'novidades',description:`${item.name} faz parte da curadoria de novidades Dona Vaidosa, com design versátil para elevar produções do dia a dia.`,position:'center',size:'cover',sizes:item.bag?[]:[34,35,36,37,38,39]};
+  });
+  window.DV_CATALOG={categories,products,featuredIds:featured.map(item=>item.id)};
 })();

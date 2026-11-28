@@ -1,5 +1,6 @@
 const CATEGORY_DEFS=window.DV_CATALOG.categories;
 const PRODUCTS=window.DV_CATALOG.products;
+const FEATURED_IDS=window.DV_CATALOG.featuredIds;
 
 const currency=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const readStorage=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
@@ -18,11 +19,28 @@ const catalogCount=document.querySelector('#catalog-count');
 let cards=[];
 
 const renderCategories=()=>{
-  categoryRail.innerHTML=CATEGORY_DEFS.map((category,index)=>{
+  categoryRail.innerHTML=CATEGORY_DEFS.map(category=>{
     const product=PRODUCTS[`${category.id}-1`];
-    return `<button class="category-tab${index===0?' is-active':''}" type="button" role="tab" aria-selected="${index===0}" data-category="${category.id}"><span class="category-thumb" style="${itemImageStyle(product)}"></span><span>${category.label}</span></button>`;
+    return `<button class="category-tab" type="button" role="tab" aria-selected="false" data-category="${category.id}"><span class="category-thumb" style="${itemImageStyle(product)}"></span><span>${category.label}</span></button>`;
   }).join('');
   categoryRail.querySelectorAll('.category-tab').forEach(button=>button.addEventListener('click',()=>renderCatalog(button.dataset.category)));
+};
+
+const productCard=([id,product],index)=>`<article class="product-card" data-category="${product.categoryId}" data-product-id="${id}" style="animation-delay:${index*35}ms"><button class="favorite" type="button" aria-label="Favoritar ${product.name}" aria-pressed="false">&#9825;</button><button class="product-image" type="button" aria-label="Ver detalhes de ${product.name}"><img src="${product.image}" alt="${product.name}" loading="lazy"></button><div class="product-info"><div><span>${product.badge}</span><h3>${product.name}</h3><p>${currency(product.price)}</p></div><button class="add" type="button" aria-label="Ver opções de ${product.name}">+</button></div></article>`;
+
+const finishCatalogRender=()=>{
+  cards=[...productGrid.querySelectorAll('.product-card')];
+  bindProductCards();
+  updateFavoriteButtons();
+};
+
+const renderFeatured=()=>{
+  categoryRail.querySelectorAll('.category-tab').forEach(button=>{button.classList.remove('is-active');button.setAttribute('aria-selected','false');});
+  catalogCategory.textContent='Novidades';
+  catalogCount.textContent='seleção da semana';
+  productGrid.classList.add('is-featured');
+  productGrid.innerHTML=FEATURED_IDS.map(id=>[id,PRODUCTS[id]]).map(productCard).join('');
+  finishCatalogRender();
 };
 
 const renderCatalog=categoryId=>{
@@ -35,10 +53,9 @@ const renderCatalog=categoryId=>{
   });
   catalogCategory.textContent=category.label;
   catalogCount.textContent=`${products.length} peças`;
-  productGrid.innerHTML=products.map(([id,product],index)=>`<article class="product-card" data-category="${product.categoryId}" data-product-id="${id}" style="animation-delay:${index*35}ms"><button class="favorite" type="button" aria-label="Favoritar ${product.name}" aria-pressed="false">&#9825;</button><button class="product-image" type="button" aria-label="Ver detalhes de ${product.name}"><img src="${product.image}" alt="${product.name}" loading="lazy"></button><div class="product-info"><div><span>${product.badge}</span><h3>${product.name}</h3><p>${currency(product.price)}</p></div><button class="add" type="button" aria-label="Ver opções de ${product.name}">+</button></div></article>`).join('');
-  cards=[...productGrid.querySelectorAll('.product-card')];
-  bindProductCards();
-  updateFavoriteButtons();
+  productGrid.classList.remove('is-featured');
+  productGrid.innerHTML=products.map(productCard).join('');
+  finishCatalogRender();
 };
 
 document.querySelector('.category-prev').addEventListener('click',()=>categoryRail.scrollBy({left:-420,behavior:'smooth'}));
@@ -127,7 +144,7 @@ const showToast=(message,buttonText,action)=>{toastText.textContent=message;toas
 toastButton.addEventListener('click',()=>{toast.classList.remove('visible');toastAction();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrawers();});
 renderCategories();
-renderCatalog(CATEGORY_DEFS[0].id);
+renderFeatured();
 saveShop();
 
 const carousel=document.querySelector('.hero-carousel');
