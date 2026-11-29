@@ -47,3 +47,15 @@
 .auth-card{width:min(620px,100%);padding:48px 52px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow)}
 .auth-card h1{text-align:left}.auth-visual{display:none!important}
 @media(max-width:650px){.promo-commerce-pair{gap:0;padding:0}.auth-page{min-height:auto;padding:36px 16px}.auth-card{width:100%;padding:34px 20px}.auth-card h1{font-size:3.5rem}}
+
+/* Refinamentos da home */
+.promo-commerce-copy h2{letter-spacing:.015em}
+.promo-commerce-copy .eyebrow{letter-spacing:.17em}
+.promo-commerce-price del{letter-spacing:.025em}
+.promo-commerce-price>span{letter-spacing:.045em}
+.promo-commerce-price strong{letter-spacing:.025em}
+.promo-commerce-price sup{margin-left:.04em;letter-spacing:.035em}
+.campaign-block>img{display:block;min-width:0;min-height:100%;object-fit:cover;object-position:center}
+.store-map-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--lilac-dark);font-size:.78rem;font-weight:800;text-decoration:underline;text-underline-offset:5px}
+.store-map-link span{font-size:1rem;line-height:1;transition:transform .2s ease}
+.store-map-link:hover span{transform:translate(2px,-2px)}
