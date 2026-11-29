@@ -14,15 +14,48 @@
 <body>
   <div data-site-header></div>
   <main>
-    <section class="store-hero">
-      <div class="store-hero-copy">
-        <p class="eyebrow">Da rotina ao extraordinário</p>
-        <h1>Moda que acompanha o seu ritmo.</h1>
-        <p>Calçados e bolsas para você se sentir confiante, autêntica e vaidosa em cada passo.</p>
-        <div class="hero-actions"><a class="button button-primary" href="./categoria.html?categoria=todos">Comprar agora</a><button class="text-button search-launch-secondary" type="button">Buscar um modelo</button></div>
-        <ul class="hero-trust"><li>Pagamento seguro</li><li>Pix e cartão</li><li>Troca facilitada</li></ul>
+    <section class="promo-carousel" aria-roledescription="carrossel" aria-label="Destaques e promoções">
+      <div class="promo-carousel-track">
+        <article class="promo-carousel-slide promo-commerce promo-sandals-wide is-active" aria-hidden="false">
+          <div class="promo-commerce-visual"><img src="./assets/catalogo-sandalias.webp" alt="Seleção de sandálias Dona Vaidosa em várias cores"></div>
+          <div class="promo-commerce-copy">
+            <p class="eyebrow">Sandálias em destaque</p><h2>Um salto para <em>cada ocasião.</em></h2>
+            <div class="promo-commerce-price"><del>De R$ 239,90</del><span>por</span><strong>R$ 169<sup>,90</sup></strong></div>
+            <a class="button button-primary" href="./categoria.html?categoria=sandalias">Ver sandálias</a>
+          </div>
+        </article>
+
+        <article class="promo-carousel-slide promo-commerce promo-orange" aria-hidden="true">
+          <div class="promo-commerce-visual"><img src="./assets/bolsa-laranja-hd.webp" alt="Bolsa laranja estruturada Dona Vaidosa"></div>
+          <div class="promo-commerce-copy">
+            <p class="eyebrow">Oferta da semana</p><h2>Bolsa que acende <em>qualquer look.</em></h2>
+            <div class="promo-commerce-price"><del>De R$ 259,90</del><span>por</span><strong>R$ 189<sup>,90</sup></strong></div>
+            <a class="button button-primary" href="./produto.html?id=bolsas-1">Conferir oferta</a>
+          </div>
+        </article>
+
+        <article class="promo-carousel-slide promo-commerce promo-purple" aria-hidden="true">
+          <div class="promo-commerce-copy">
+            <p class="eyebrow">Achadinho Dona Vaidosa</p><h2>Elegância para levar <em>com você.</em></h2>
+            <div class="promo-commerce-price"><del>De R$ 269,90</del><span>por</span><strong>R$ 199<sup>,90</sup></strong></div>
+            <a class="button button-primary" href="./produto.html?id=bolsas-2">Eu quero</a>
+          </div>
+          <div class="promo-commerce-visual"><img src="./assets/bolsa-roxa-hd.webp" alt="Mulher usando bolsa roxa Dona Vaidosa"></div>
+        </article>
+
+        <article class="promo-carousel-slide promo-commerce promo-sandals" aria-hidden="true">
+          <div class="promo-commerce-visual promo-commerce-pair"><img src="./assets/rasteira1-hd.webp" alt="Rasteira preta e bege com detalhe dourado"><img src="./assets/rasteira2-hd.webp" alt="Rasteiras preta e caramelo com detalhe dourado"></div>
+          <div class="promo-commerce-copy">
+            <p class="eyebrow">Conforto com atitude</p><h2>Rasteiras para brilhar <em>sem esforço.</em></h2>
+            <div class="promo-commerce-price"><del>De R$ 169,90</del><span>por</span><strong>R$ 99<sup>,90</sup></strong></div>
+            <a class="button button-primary" href="./produto.html?id=rasteiras-1">Ver modelo</a>
+          </div>
+        </article>
       </div>
-      <figure class="store-hero-photo"><img src="./assets/modelo.jpeg" alt="Modelo Dona Vaidosa com vestido e bolsa preta"></figure>
+      <button class="promo-carousel-arrow promo-carousel-prev" type="button" aria-label="Destaque anterior">‹</button>
+      <button class="promo-carousel-arrow promo-carousel-next" type="button" aria-label="Próximo destaque">›</button>
+      <div class="promo-carousel-dots" role="tablist" aria-label="Escolher destaque"><button class="is-active" type="button" role="tab" aria-label="Destaque 1" aria-selected="true"></button><button type="button" role="tab" aria-label="Destaque 2" aria-selected="false"></button><button type="button" role="tab" aria-label="Destaque 3" aria-selected="false"></button><button type="button" role="tab" aria-label="Destaque 4" aria-selected="false"></button></div>
+      <p class="promo-carousel-disclaimer">*Ofertas demonstrativas deste protótipo de e-commerce.</p>
     </section>
 
     <section class="store-benefits" aria-label="Vantagens"><article><strong>Compra segura</strong><span>Pagamento processado pelo provedor.</span></article><article><strong>Frete calculado</strong><span>Confira o valor antes de pagar.</span></article><article><strong>Atendimento próximo</strong><span>Acompanhe seu pedido pela sua conta.</span></article></section>
